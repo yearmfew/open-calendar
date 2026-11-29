@@ -1,0 +1,89 @@
+/* Open Calendar – inherits the theme's colours. To customise, override the --opencal-* variables on .opencal.
+   Themes that expose --mainColor / --mainBackground / --secondaryColor / --secondaryBackground are picked up automatically. */
+.opencal {
+	--opencal-fg: var(--mainColor, currentColor);
+	--opencal-bg: var(--mainBackground, transparent);
+	--opencal-muted: var(--secondaryColor, #767676);
+	--opencal-soft: var(--secondaryBackground, rgba(127, 127, 127, .12));
+	--opencal-line: color-mix(in srgb, var(--opencal-fg) 18%, transparent);
+	--opencal-accent: var(--opencal-fg);
+	--opencal-radius: 6px;
+	font: inherit;
+	color: inherit;
+	margin: 2rem 0;
+}
+.opencal *, .opencal *::before, .opencal *::after { box-sizing: border-box; }
+.opencal a { color: inherit; }
+.opencal .screen-reader-text {
+	position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px); white-space: nowrap;
+}
+.opencal-heading { font: inherit; font-size: 1.4em; font-weight: 600; margin: 2rem 0 1rem; }
+
+/* Month navigation */
+.opencal-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.opencal-nav__title { font: inherit; font-size: 1.5em; font-weight: 600; margin: 0; text-align: center; }
+.opencal-nav a { text-decoration: none; padding: .4em .8em; border: 1px solid var(--opencal-line); border-radius: 999px; white-space: nowrap; }
+.opencal-nav a:hover, .opencal-nav a:focus-visible { background: var(--opencal-soft); }
+
+/* Grid */
+.opencal-grid { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 0; border: 0; }
+.opencal-grid th { font-weight: 600; font-size: .85em; color: var(--opencal-muted); padding: .5em; text-align: left; border: 0; border-bottom: 1px solid var(--opencal-line); background: none; }
+.opencal-grid abbr { text-decoration: none; border: 0; }
+.opencal-grid td { vertical-align: top; height: 6.5em; padding: .4em; border: 1px solid var(--opencal-line); background: none; font-size: .9em; }
+.opencal-grid__pad { background: var(--opencal-soft) !important; opacity: .5; }
+.opencal-grid__num { display: inline-block; min-width: 1.8em; line-height: 1.8em; text-align: center; color: var(--opencal-muted); }
+.opencal-grid .is-today .opencal-grid__num { background: var(--opencal-fg); color: var(--opencal-bg); border-radius: 50%; font-weight: 600; }
+.opencal-grid .has-events .opencal-grid__num { color: var(--opencal-fg); font-weight: 600; }
+.opencal-grid__events { list-style: none; margin: .25em 0 0; padding: 0; }
+.opencal-grid__events li { margin: 0 0 .25em; padding: 0; }
+.opencal-grid__events a { display: block; padding: .2em .4em; border-radius: 4px; background: var(--opencal-soft); text-decoration: none; line-height: 1.3; overflow-wrap: anywhere; }
+.opencal-grid__events a:hover, .opencal-grid__events a:focus-visible { background: var(--opencal-fg); color: var(--opencal-bg); }
+.opencal-grid__time { font-variant-numeric: tabular-nums; opacity: .75; }
+
+.opencal-month-list { display: none; }
+
+/* List */
+.opencal-list { list-style: none; margin: 0; padding: 0; }
+.opencal-item { display: flex; gap: 1rem; align-items: flex-start; padding: .9rem 0; margin: 0; border-bottom: 1px solid var(--opencal-line); }
+.opencal-item:first-child { border-top: 1px solid var(--opencal-line); }
+.opencal-item__body { display: flex; flex-direction: column; gap: .25rem; min-width: 0; }
+.opencal-item__title { font-weight: 600; font-size: 1.1em; text-decoration: none; }
+.opencal-item__title:hover, .opencal-item__title:focus-visible { text-decoration: underline; }
+.opencal-item__meta { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .9em; color: var(--opencal-muted); }
+.opencal-item__group { border: 1px solid var(--opencal-line); border-radius: 999px; padding: 0 .6em; }
+.opencal-empty { color: var(--opencal-muted); }
+
+/* Date badge */
+.opencal-badge { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 3.6em; height: 3.6em; border-radius: var(--opencal-radius); background: var(--opencal-fg); color: var(--opencal-bg); line-height: 1; }
+.opencal-badge__day { font-size: 1.4em; font-weight: 700; }
+.opencal-badge__month { font-size: .75em; text-transform: uppercase; letter-spacing: .05em; margin-top: .2em; }
+
+/* Event box on the post */
+.opencal-box { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.25rem; border: 1px solid var(--opencal-line); border-radius: var(--opencal-radius); background: var(--opencal-soft); }
+.opencal-box__body { min-width: 0; }
+.opencal-box__facts { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 0 0 1rem; }
+.opencal-box__facts dt { font-weight: 600; margin: 0; }
+.opencal-box__facts dd { margin: 0; }
+.opencal-box__actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+
+/* Buttons */
+.opencal-button { display: inline-block; padding: .5em 1em; border: 1px solid var(--opencal-fg); border-radius: 999px; text-decoration: none !important; line-height: 1.2; font-size: .9em; }
+.opencal-button:hover, .opencal-button:focus-visible, .opencal-button--primary { background: var(--opencal-fg); color: var(--opencal-bg) !important; }
+.opencal-button--primary:hover, .opencal-button--primary:focus-visible { background: transparent; color: var(--opencal-fg) !important; }
+.opencal a:focus-visible { outline: 2px solid var(--opencal-fg); outline-offset: 2px; }
+
+.opencal-subscribe { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1.5rem; font-size: .9em; }
+.opencal-subscribe code { font-size: .9em; overflow-wrap: anywhere; background: var(--opencal-soft); padding: .1em .4em; border-radius: 4px; color: inherit; }
+
+/* Mobile: the grid becomes a list of the month */
+@media (max-width: 700px) {
+	.opencal-grid { display: none; }
+	.opencal-month-list { display: block; }
+	.opencal-nav__title { font-size: 1.2em; }
+	.opencal-nav a { font-size: .85em; padding: .35em .6em; }
+	.opencal-box { flex-direction: column; }
+}
+@media print {
+	.opencal-nav a, .opencal-subscribe, .opencal-box__actions { display: none; }
+}

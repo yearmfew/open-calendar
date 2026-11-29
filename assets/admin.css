@@ -1,0 +1,4 @@
+.opencal-admin input[type="date"], .opencal-admin input[type="time"] { max-width: 100%; }
+.opencal-admin fieldset { margin: 0 0 1em; }
+.opencal-admin legend { margin-bottom: .3em; }
+.opencal-admin-error { color: #b32d2e; font-weight: 600; margin: 0 0 1em; }

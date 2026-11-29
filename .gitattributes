@@ -1,0 +1,6 @@
+# Not part of the plugin zip (git archive).
+/tests export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/CONTRIBUTING.md export-ignore
